@@ -1,0 +1,27 @@
+name: Terraform verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.10.5'
+          terraform_wrapper: false
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+      - name: Initialize without cloud state and validate
+        working-directory: environment/dev
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+      - name: Run isolated mocked plan tests
+        working-directory: environment/dev
+        run: terraform test

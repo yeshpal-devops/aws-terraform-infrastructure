@@ -1,16 +1,22 @@
-
 trigger: none
+pr: none
 
 pool:
-  name: 'cicd'
+  vmImage: ubuntu-latest
 
 steps:
-- checkout: self
-
-- task: AWSCLI@1
-  displayName: 'Test AWS Authentication'
-  inputs:
-    awsCredentials: 'aws-terraform-connection'
-    regionName: 'ap-southeast-2'
-    awsCommand: 'sts'
-    awsSubCommand: 'get-caller-identity'
+  - checkout: self
+    persistCredentials: false
+  - task: TerraformInstaller@1
+    displayName: Install pinned Terraform CLI
+    inputs:
+      terraformVersion: '1.10.5'
+  - bash: terraform fmt -check -recursive
+    displayName: Check HCL formatting
+  - bash: |
+      set -euo pipefail
+      terraform init -backend=false -input=false
+      terraform validate
+      terraform test
+    workingDirectory: 'environment/dev'
+    displayName: Credential-free Terraform validation and mock tests
