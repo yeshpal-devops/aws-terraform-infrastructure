@@ -2,6 +2,8 @@
 
 ![Reference architecture](engineering-architecture.svg)
 
+![Detailed default network topology](network-topology.svg)
+
 ## Design and scope
 
 Root variables define region, CIDR and two AZs; the VPC module creates subnets and associations.

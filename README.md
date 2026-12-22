@@ -6,6 +6,12 @@
 
 [Engineering design notes](docs/engineering-notes.md) · [Validation workflow](.github/workflows/verify.yml)
 
+## Network topology
+
+![Detailed default network topology](docs/network-topology.svg)
+
+The diagram illustrates default sample CIDRs; real sandbox choices must be reviewed against existing networks and state.
+
 ## Engineering objective
 
 Build a reproducible, isolated two-AZ IPv4 VPC with modular Terraform. This reference lab deliberately does not provide internet access, workloads or automatic deployment. It demonstrates network isolation, declarative resource dependencies and credential-free change validation.
